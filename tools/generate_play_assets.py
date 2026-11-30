@@ -7,7 +7,7 @@ Outputs to artifacts/play-assets/ (gitignored):
     feature-graphic-1024x500.png       Feature graphic (1024x500)
     phone-1..5.png                     Phone screenshots (1080x2340, <=8 for listing)
     tablet-1..2.png                    7"/10" tablet screenshots (1600x2560)
-    wear-1..3.png                      Wear OS screenshots (1024x1032, round watch)
+    wear-1..3.png                      Wear OS screenshots (RAW 1:1 app UI only, no frames/text/backgrounds - WO-G5)
   graphic-assets/ (Play Console "Graphic assets" task)
     logo-512.png                       512x512 logo
     banner-1000x500.png                Promo banner (tablet/TV-style slot)
@@ -203,24 +203,28 @@ def build_tablet_screenshot(source: str, cap1: str, cap2: str) -> Image.Image:
 
 
 def build_wear_screenshot(source: str, cap1: str, cap2: str) -> Image.Image:
-    W, H = 1024, 1032
-    canvas = wallpaper_dusk(W, H, bushes=False, moon=False).convert("RGBA")
-    d = ImageDraw.Draw(canvas)
-    d.ellipse((60, 70, 118, 128), fill=(245, 240, 220))
-    d.ellipse((72, 64, 130, 122), fill=(32, 34, 52))
+    """Wear OS listing screenshots (WO-G5): RAW app interface only.
+
+    Google Play Wear App Quality WO-G5 forbids positioning Wear screenshots
+    within device frames and forbids any additional text, graphics or
+    backgrounds that are not part of the app interface; screenshots must be
+    1:1 and must not use transparent backgrounds or masking. The previous
+    version of this function composited the UI into a drawn watch frame on a
+    wallpaper with headline text and an icon, which caused the 2026-11-30
+    Play rejection of version code 20007. This function therefore returns
+    the source capture unchanged apart from converting it to a 24-bit RGB
+    PNG (no alpha). Source captures must be real captures of the current
+    Wear app (e.g. Android Studio's Play Store Compatible screenshot or
+    `adb exec-out screencap` on a Wear emulator/device), 1:1, >=384x384.
+    cap1/cap2 are accepted for signature compatibility and MUST NOT be
+    rendered onto Wear screenshots.
+    """
     src = Image.open(os.path.join(SCREENS_DIR, source)).convert("RGB")
-    watch = src.resize((430, 430), Image.LANCZOS)
-    circ = Image.new("L", watch.size, 0)
-    ImageDraw.Draw(circ).ellipse((0, 0, watch.width - 1, watch.height - 1), fill=255)
-    cx, cy = W // 2, 510
-    d.ellipse((cx - 243, cy - 243, cx + 243, cy + 243), fill=(248, 244, 234))
-    canvas.paste(watch, (cx - 215, cy - 215), circ)
-    d.ellipse((cx - 231, cy - 231, cx + 231, cy + 231), outline=(90, 80, 66), width=8)
-    center_text(d, 80, cap1, font(52, True), (246, 242, 230), W)
-    center_text(d, 158, cap2, font(38), (214, 208, 196), W)
-    icon = Image.open(LAUNCHER).convert("RGBA").resize((110, 110), Image.LANCZOS)
-    canvas.alpha_composite(icon, (W // 2 - 55, 850))
-    return canvas.convert("RGB")
+    if src.width != src.height:
+        raise ValueError(f"Wear screenshot {source} is not 1:1 ({src.size}); WO-G5 requires 1:1")
+    if src.width < 384:
+        raise ValueError(f"Wear screenshot {source} is {src.size}; Play requires at least 384x384")
+    return src
 
 
 def build_feature_graphic() -> Image.Image:

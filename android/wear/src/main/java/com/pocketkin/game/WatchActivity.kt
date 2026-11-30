@@ -488,19 +488,6 @@ class WatchActivity : ComponentActivity() {
                             color = Color(0xFF9FB29A),
                             fontSize = 10.sp
                         )
-                        Spacer(Modifier.height(6.dp))
-                        Button(
-                            onClick = {
-                                val newTotal = healthManager.addSimulatedSteps(100)
-                                todaySteps = newTotal
-                                vibrate(25)
-                                scope.launch { syncManager.syncHealth(healthManager.getHealthPayload()) }
-                            },
-                            colors = ButtonDefaults.buttonColors(backgroundColor = Color(0xFF364934)),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text("+100 Walk Steps 🐾", fontSize = 11.sp, color = Color(0xFFECE5D8))
-                        }
                     }
                 }
 

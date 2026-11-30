@@ -13,8 +13,8 @@ on your accounts, listed in the exact order they must happen.
 
 - `artifacts/pocket-kin.pck` — fresh export of the game (parent-gated rewarded ads).
 - `android/phone/src/main/assets/pocket-kin.pck` — synced copy used by Gradle.
-- `artifacts/pocket-kin-phone-release.aab` — phone bundle, versionCode 3, upload-key signed.
-- `artifacts/pocket-kin-wear-release.aab` — Wear OS bundle, versionCode 3.
+- `artifacts/pocket-kin-phone-release.aab` — phone bundle, versionCode 10007, upload-key signed.
+- `artifacts/pocket-kin-wear-release.aab` — Wear OS bundle, versionCode 20007.
 - `artifacts/play-assets/store-listing/` — icon, feature graphic, phone/tablet/Wear screenshots.
 - `artifacts/play-assets/graphic-assets/` — logo, banner, promo variants.
 - Website (privacy policy + support) in `docs/`, deployed to GitHub Pages by
@@ -88,7 +88,7 @@ SHA1 `9D:85:2B:39:86:0F:03:FD:91:6C:CC:67:C1:24:2D:0A:7F:F9:D7:DE`.
   pairing, tile/complication, offline, reboot, revocation).
 - Closed testing ≥12 testers / 14 days (new personal accounts). Fix pre-launch report crashes.
 - Content rating complete, Data safety complete, all declarations above submitted.
-- Version: bump `versionCode` for every upload; keep `versionName 0.2.0` until public launch.
+- Version: bump `versionCode` for every upload; keep `versionName 0.2.1` for this submission.
 
 ## 5. Rebuild commands
 
