@@ -117,6 +117,7 @@ jobs:
           releaseFiles: 'android/phone/build/outputs/bundle/release/*.aab'
           track: ${{ inputs.track || 'internal' }}
           status: ${{ inputs.status || 'completed' }}
+          changesNotSentForReview: true
 
       - name: Publish Wear OS App Bundle to Google Play
         if: env.HAS_PLAY_SERVICE_ACCOUNT == 'true' && (inputs.publishWear == true || inputs.publishWear == 'true')
@@ -128,3 +129,5 @@ jobs:
           releaseFiles: 'android/wear/build/outputs/bundle/release/*.aab'
           track: ${{ inputs.track || 'internal' }}
           status: ${{ inputs.status || 'completed' }}
+          changesNotSentForReview: true
+
