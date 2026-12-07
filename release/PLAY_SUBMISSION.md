@@ -110,3 +110,18 @@ npx firebase-tools emulators:exec --only firestore,auth,functions --project demo
 python tools/generate_play_assets.py
 python docs/deploy-play-assets.py
 ```
+
+## 2026-12-07 — Wear 0.2.3 (20009) after second "Wear screenshots" rejection
+
+- Root cause of both rejections (20007 on Nov 30, 20008 on Dec 7): the raw 1:1 Wear
+  screenshots uploaded on Nov 30 were only saved as a **draft** of the store listing, so
+  review still saw the old framed/captioned images. The listing draft must be finished with
+  Next → Review → Save before "Send changes for review".
+- WO-V10: added a tile preview (`res/drawable/tile_preview.png`, `androidx.wear.tiles.PREVIEW`).
+  It mirrors `KinTileService`'s layout (pet image, name, lowest need, steps, "Open quick care").
+- Body-sensors permission is now asked once instead of on every resume.
+- Workflow: `publishPhone` (default true) and `wearTrack` inputs so a Wear-only fix can ship
+  without re-uploading the phone bundle; the Wear publish step no longer hides failures.
+- Known follow-up (not a policy issue): on Wear OS 6 (API 36) heart rate needs
+  `android.permission.health.READ_HEART_RATE` instead of BODY_SENSORS; adding it needs a
+  matching Health apps declaration update, so it is left for a later release.

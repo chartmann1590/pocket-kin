@@ -13,7 +13,7 @@ android {
             }
         }
     }
-    defaultConfig { applicationId="com.pocketkin.game"; minSdk=30; targetSdk=36; versionCode=20008; versionName="0.2.2" }
+    defaultConfig { applicationId="com.pocketkin.game"; minSdk=30; targetSdk=36; versionCode=20009; versionName="0.2.3" }
     buildTypes {
         getByName("release") {
             val ks = file("../pocket-kin-upload.keystore")
