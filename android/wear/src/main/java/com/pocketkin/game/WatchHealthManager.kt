@@ -90,6 +90,12 @@ class WatchHealthManager(private val context: Context, private val onHealthChang
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 
+    // NOTE: step counts come only from real TYPE_STEP_DETECTOR / TYPE_STEP_COUNTER
+    // sensor events. There is deliberately no API to add or simulate steps: a
+    // "+100 Walk Steps" button that injected fabricated steps shipped until
+    // 2026-11-30 and was removed in the Play-compliance audit of that date
+    // (fabricated health/game-input data presented as sensor data).
+
     fun getTodaySteps(): Int {
         val today = LocalDate.now().toString()
         if (prefs.getString("date", "") != today) {
@@ -97,13 +103,6 @@ class WatchHealthManager(private val context: Context, private val onHealthChang
         }
         val rawBase = if (baselineStep > 0) 0 else 0
         return maxOf(0, simulatedSteps)
-    }
-
-    fun addSimulatedSteps(amount: Int): Int {
-        simulatedSteps += amount
-        prefs.edit().putInt("simulated_steps", simulatedSteps).apply()
-        notifyChange()
-        return simulatedSteps
     }
 
     fun getHeartRate(): Int {

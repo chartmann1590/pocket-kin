@@ -115,6 +115,11 @@ class WatchActivity : ComponentActivity() {
      */
     private fun requestBodySensorsIfNeeded() {
         if (checkSelfPermission(android.Manifest.permission.BODY_SENSORS) == android.content.pm.PackageManager.PERMISSION_GRANTED) return
+        // Ask once only. If the player declines, respect it and never re-prompt on every
+        // resume; they can still grant it later from the watch's app settings.
+        val prefs = getSharedPreferences("kin_watch", 0)
+        if (prefs.getBoolean("asked_body_sensors", false)) return
+        prefs.edit().putBoolean("asked_body_sensors", true).apply()
         requestPermissions(arrayOf(android.Manifest.permission.BODY_SENSORS), 801)
     }
 
@@ -488,19 +493,6 @@ class WatchActivity : ComponentActivity() {
                             color = Color(0xFF9FB29A),
                             fontSize = 10.sp
                         )
-                        Spacer(Modifier.height(6.dp))
-                        Button(
-                            onClick = {
-                                val newTotal = healthManager.addSimulatedSteps(100)
-                                todaySteps = newTotal
-                                vibrate(25)
-                                scope.launch { syncManager.syncHealth(healthManager.getHealthPayload()) }
-                            },
-                            colors = ButtonDefaults.buttonColors(backgroundColor = Color(0xFF364934)),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text("+100 Walk Steps 🐾", fontSize = 11.sp, color = Color(0xFFECE5D8))
-                        }
                     }
                 }
 

@@ -13,8 +13,8 @@ on your accounts, listed in the exact order they must happen.
 
 - `artifacts/pocket-kin.pck` — fresh export of the game (parent-gated rewarded ads).
 - `android/phone/src/main/assets/pocket-kin.pck` — synced copy used by Gradle.
-- `artifacts/pocket-kin-phone-release.aab` — phone bundle, versionCode 3, upload-key signed.
-- `artifacts/pocket-kin-wear-release.aab` — Wear OS bundle, versionCode 3.
+- `artifacts/pocket-kin-phone-release.aab` — phone bundle, versionCode 10007, upload-key signed.
+- `artifacts/pocket-kin-wear-release.aab` — Wear OS bundle, versionCode 20007.
 - `artifacts/play-assets/store-listing/` — icon, feature graphic, phone/tablet/Wear screenshots.
 - `artifacts/play-assets/graphic-assets/` — logo, banner, promo variants.
 - Website (privacy policy + support) in `docs/`, deployed to GitHub Pages by
@@ -88,7 +88,7 @@ SHA1 `9D:85:2B:39:86:0F:03:FD:91:6C:CC:67:C1:24:2D:0A:7F:F9:D7:DE`.
   pairing, tile/complication, offline, reboot, revocation).
 - Closed testing ≥12 testers / 14 days (new personal accounts). Fix pre-launch report crashes.
 - Content rating complete, Data safety complete, all declarations above submitted.
-- Version: bump `versionCode` for every upload; keep `versionName 0.2.0` until public launch.
+- Version: bump `versionCode` for every upload; keep `versionName 0.2.1` for this submission.
 
 ## 5. Rebuild commands
 
@@ -110,3 +110,18 @@ npx firebase-tools emulators:exec --only firestore,auth,functions --project demo
 python tools/generate_play_assets.py
 python docs/deploy-play-assets.py
 ```
+
+## 2026-12-07 — Wear 0.2.3 (20009) after second "Wear screenshots" rejection
+
+- Root cause of both rejections (20007 on Nov 30, 20008 on Dec 7): the raw 1:1 Wear
+  screenshots uploaded on Nov 30 were only saved as a **draft** of the store listing, so
+  review still saw the old framed/captioned images. The listing draft must be finished with
+  Next → Review → Save before "Send changes for review".
+- WO-V10: added a tile preview (`res/drawable/tile_preview.png`, `androidx.wear.tiles.PREVIEW`).
+  It mirrors `KinTileService`'s layout (pet image, name, lowest need, steps, "Open quick care").
+- Body-sensors permission is now asked once instead of on every resume.
+- Workflow: `publishPhone` (default true) and `wearTrack` inputs so a Wear-only fix can ship
+  without re-uploading the phone bundle; the Wear publish step no longer hides failures.
+- Known follow-up (not a policy issue): on Wear OS 6 (API 36) heart rate needs
+  `android.permission.health.READ_HEART_RATE` instead of BODY_SENSORS; adding it needs a
+  matching Health apps declaration update, so it is left for a later release.

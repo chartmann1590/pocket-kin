@@ -28,6 +28,16 @@ on:
         required: false
         default: false
         type: boolean
+      publishPhone:
+        description: 'Publish Phone App Bundle (turn off to ship a Wear-only update)'
+        required: false
+        default: true
+        type: boolean
+      wearTrack:
+        description: 'Optional track for the Wear bundle (e.g. wear:internal). Empty = same as track'
+        required: false
+        default: ''
+        type: string
   push:
     tags:
       - 'v*'
@@ -109,7 +119,7 @@ jobs:
           if-no-files-found: error
 
       - name: Publish Phone App Bundle to Google Play
-        if: env.HAS_PLAY_SERVICE_ACCOUNT == 'true'
+        if: env.HAS_PLAY_SERVICE_ACCOUNT == 'true' && (github.event_name != 'workflow_dispatch' || inputs.publishPhone == true || inputs.publishPhone == 'true')
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
@@ -117,14 +127,16 @@ jobs:
           releaseFiles: 'android/phone/build/outputs/bundle/release/*.aab'
           track: ${{ inputs.track || 'internal' }}
           status: ${{ inputs.status || 'completed' }}
+          changesNotSentForReview: true
 
       - name: Publish Wear OS App Bundle to Google Play
         if: env.HAS_PLAY_SERVICE_ACCOUNT == 'true' && (inputs.publishWear == true || inputs.publishWear == 'true')
-        continue-on-error: true
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: com.pocketkin.game
           releaseFiles: 'android/wear/build/outputs/bundle/release/*.aab'
-          track: ${{ inputs.track || 'internal' }}
+          track: ${{ inputs.wearTrack || inputs.track || 'internal' }}
           status: ${{ inputs.status || 'completed' }}
+          changesNotSentForReview: true
+
