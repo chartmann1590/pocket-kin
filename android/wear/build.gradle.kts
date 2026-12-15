@@ -13,7 +13,7 @@ android {
             }
         }
     }
-    defaultConfig { applicationId="com.pocketkin.game"; minSdk=30; targetSdk=36; versionCode=20010; versionName="0.2.4" }
+    defaultConfig { applicationId="com.pocketkin.game"; minSdk=30; targetSdk=36; versionCode=20011; versionName="0.2.5" }
     buildTypes {
         getByName("release") {
             val ks = file("../pocket-kin-upload.keystore")
@@ -33,6 +33,8 @@ dependencies {
     implementation("androidx.wear.protolayout:protolayout:1.2.1")
     implementation("androidx.wear.watchface:watchface-complications-data-source-ktx:1.2.1")
     implementation("com.google.android.gms:play-services-wearable:19.0.0")
+    // Play Console SDK notice (Dec 15): play-services pulls androidx.fragment 1.1.0, flagged as outdated. Pin a current release.
+    implementation("androidx.fragment:fragment:1.8.5")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
     implementation("com.google.guava:guava:33.4.0-android")
 }
