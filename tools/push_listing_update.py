@@ -44,7 +44,6 @@ def main():
                         s.edits().images().upload(packageName=PKG, editId=eid, language=lang, imageType=t,
                                                   media_body=MediaFileUpload(os.path.join(D, f), mimetype="image/png")).execute()
                     print(f"[{lang}] {t}: had {len(have)}, now {len(files)}")
-        s.edits().validate(packageName=PKG, editId=eid, changesNotSentForReview=True).execute()
         r = s.edits().commit(packageName=PKG, editId=eid, changesNotSentForReview=True).execute()
         print("Committed edit", r.get("id"), "(not sent for review)")
     except Exception as e:
