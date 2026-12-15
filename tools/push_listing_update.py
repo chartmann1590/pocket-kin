@@ -14,7 +14,7 @@ PKG = "com.pocketkin.game"
 D = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "release", "listing-2026-12-15")
 
 def main():
-    info = json.loads(os.environ["PLAY_SERVICE_ACCOUNT_JSON"])
+    info = json.loads(os.environ["PLAY_SERVICE_ACCOUNT_JSON"].lstrip("\ufeff"))
     creds = service_account.Credentials.from_service_account_info(info, scopes=["https://www.googleapis.com/auth/androidpublisher"])
     s = build("androidpublisher", "v3", credentials=creds, cache_discovery=False)
     listings = json.load(open(os.path.join(D, "listings.json"), encoding="utf-8"))
