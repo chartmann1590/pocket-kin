@@ -1,4 +1,4 @@
-name: Wear Emulator Test (20010 scrollbar)
+name: Wear Emulator Test (scrollbar)
 
 on:
   workflow_dispatch:
@@ -40,7 +40,7 @@ jobs:
           api-level: 34
           target: android-wear
           arch: x86_64
-          profile: wear_round
+          profile: wearos_large_round
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           disable-animations: true
           script: |
