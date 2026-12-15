@@ -25,6 +25,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
+import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
 import androidx.wear.compose.material.*
 import kotlinx.coroutines.*
 import org.json.JSONObject
@@ -203,7 +204,20 @@ class WatchActivity : ComponentActivity() {
             label = "bounce"
         )
 
+        val scalingLazyListState = rememberScalingLazyListState()
+
+        // Wear App Quality WO-V8: a scrollable Wear screen must display a
+        // scroll bar while the user scrolls. The Scaffold's PositionIndicator
+        // is bound to the same list state as the ScalingLazyColumn below.
+        Scaffold(
+            positionIndicator = {
+                PositionIndicator(scalingLazyListState = scalingLazyListState)
+            },
+            vignette = { Vignette(vignettePosition = VignettePosition.TopAndBottom) },
+            timeText = { TimeText() }
+        ) {
         ScalingLazyColumn(
+            state = scalingLazyListState,
             modifier = Modifier
                 .fillMaxSize()
                 .background(Color(0xFF161E15)),
@@ -579,6 +593,7 @@ class WatchActivity : ComponentActivity() {
                     )
                 }
             }
+        }
         }
     }
 
