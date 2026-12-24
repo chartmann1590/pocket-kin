@@ -49,6 +49,9 @@ jobs:
             mkdir -p wear-shots
             chmod +x android/gradlew
             (cd android && ./gradlew :wear:assembleDebug --no-daemon)
+            adb reconnect offline || true
+            for i in $(seq 1 36); do S=$(adb get-state 2>/dev/null || true); if [ "$S" = "device" ]; then break; fi; sleep 5; done
+            adb wait-for-device
             adb install -r android/wear/build/outputs/apk/debug/wear-debug.apk
             adb shell pm grant com.pocketkin.game android.permission.BODY_SENSORS || true
             adb shell pm grant com.pocketkin.game android.permission.ACTIVITY_RECOGNITION || true
