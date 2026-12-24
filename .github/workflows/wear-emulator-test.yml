@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   wear-emulator-test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, bhumc]
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -29,6 +29,7 @@ jobs:
             gradle-${{ runner.os }}-
 
       - name: Enable KVM
+        if: runner.environment == 'github-hosted'
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
@@ -48,6 +49,8 @@ jobs:
             chmod +x android/gradlew
             (cd android && ./gradlew :wear:assembleDebug --no-daemon)
             adb install -r android/wear/build/outputs/apk/debug/wear-debug.apk
+            adb shell pm grant com.pocketkin.game android.permission.BODY_SENSORS || true
+            adb shell pm grant com.pocketkin.game android.permission.ACTIVITY_RECOGNITION || true
             adb shell am start -n com.pocketkin.game/.WatchActivity
             sleep 15
             adb exec-out screencap -p > wear-shots/01-top.png

@@ -47,7 +47,7 @@ permissions:
 
 jobs:
   build-and-publish:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, bhumc]
     env:
       # AdMob Production IDs (injected securely from GitHub Secrets)
       ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
